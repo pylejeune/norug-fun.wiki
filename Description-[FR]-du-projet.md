@@ -1,4 +1,4 @@
-norug.fun est un lanceur de tokens sur Solana conçu pour corriger les défauts de pump.fun :
+norug.fun est un launchpad sélectif sur Solana conçu pour corriger les défauts de pump.fun :
 
 + Moins de tokens créés
 + Moins de rug pulls
@@ -43,8 +43,17 @@ Tout le monde peut alors les acheter ou les trader normalement.
 
 Modèle économique
 
-Des frais sont prélevés sur les opérations.
+- Supporter une proposal : fees = 0,5% des SOL investis
+- A la création de la pool Meteora : fees = 0,1% du total des SOL levés
+- Les fees issus des LPs Meteora que nous conservons pendant 30 jours
+- Créer une token proposal : frais minimes de 0.005SOL pour éviter le spam (en plus des 0.003 en frais Solana)
 
-50 % des revenus sont réinvestis dans des protocoles solides de l’écosystème comme Jupiter, Bonk ou Kamino, et affichés de manière transparente sur une page dédiée.
+---
+
+Un % fixe des revenus sont réinvestis dans des protocoles solides de l’écosystème comme Jupiter, Bonk ou Kamino, et affichés de manière transparente sur une page dédiée.
+
+noRug.fun organise la sélection des tokens ayant le plus de succès et protège ses utilisateurs de ceux voués à l’échec.
+
+noRug.fun vous permet de créer ou de saisir très tôt des opportunités, sur un pied d’égalité et en toute transparence.
 
 "The trenches, with a helmet on."
