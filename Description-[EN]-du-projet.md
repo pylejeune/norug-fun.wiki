@@ -41,6 +41,11 @@ Phase 2
 
 Business Model
 
-- Platform fees on launches  
+- 0,5% Support proposal fee
+- 0,1% Fee on SOL raised at pool creation
 - Meteora Pools fees until we burn the LPs (30 days max)
-- a fixed % of revenue is reinvested into trusted ecosystem protocols like Jupiter, Bonk, and Kamino, and displayed transparently on a dedicated page.
+- A 0.005 SOL fee is required to create a token proposal to prevent spam
+
+---
+
+A fixed % of revenue is reinvested into trusted ecosystem protocols like Jupiter, Bonk, and Kamino, and displayed transparently on a dedicated page.
