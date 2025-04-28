@@ -1,8 +1,8 @@
-Tâches au 25/04/2025
+Tâches au 28/04/2025
 
 Objectif :
 
-Se réorganiser après l’échéance Alyra pour finaliser proprement la Phase 1
+Finaliser la Phase 1
 
 Points à discuter :
 
@@ -13,7 +13,6 @@ Tâches Back :
 Enlever les fonctions inutiles -- Ticket créé
 Supprimer les tests qui ne testent rien (ex : liste sans logique)
 
-Permettre le support multiple d’une proposal P1 --Ticket créé
 Envisager une fonction withdraw_support ? (À rediscuter)
 Développer reclaim_support (rejected proposals) P1 --Ticket créé 
 Vérifier que nous avons toutes les infos nécessaires dans TokenProposal pour créer le token plus tard avec les metadata (url réseaux sociaux etc)
@@ -28,11 +27,11 @@ Tâches Front :
 
 Lister les scénarios front à tester (y compris les cas d’échec) Google sheet
 Ajouter des tests end-to-end pour le front
-Faire fonctionner les scripts off-chain (crank)
+Faire fonctionner les scripts off-chain (crank) --Ticket créé
 
-Peaufiner le bouton Connect wallet (mineur mais une des premières choses que l’on voit sur la dapp) --Ticket créé 
+Peaufiner le bouton Connect wallet --Ticket créé 
 Mettre les proposals en liste plutôt qu’en cards --Ticket créé
-Footer à faire avec privacy policy et terms of service --Ticket créé 
+Footer miniomaliste à faire avec privacy policy et terms of service --Ticket créé 
 
 
 Page trésor en public ?
