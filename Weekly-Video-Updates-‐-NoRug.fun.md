@@ -1,1 +1,2 @@
 Week 1 : https://www.loom.com/share/8c681a3210fb498e8798c6e16a51d107?sid=0e64a286-3ab1-4192-925b-1a6c7bdedf5f
+Week 2 : https://www.loom.com/share/0315cd75e09948e6bb2e45a2f0c0b895?sid=11be21e5-4fa2-4a9c-9ce9-c8a14b5378ac
