@@ -303,17 +303,16 @@ curl -X GET "http://localhost:3000/api/programconfig/info" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "config": {
-    "publicKey": "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
-    "authority": "HXtBm8XZbxaTt41uqaKhwUAa6Z1aPyvJdsZVENiWsetg",
-    "treasury": "BQduNyehDSyAYcxsWgHLGfgLK4RM9qaWCXmZCG2NYM48",
-    "epochManagement": "2y1LF4yJBanrAGZmPQBgf9DFCkEJp3z6KURDwNz9jfks",
-    "paused": false,
-    "treasuryBalanceUpdated": "2024-03-20T14:30:22.000Z"
-  },
-  "timestamp": "2024-03-21T12:00:45.000Z",
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "message": "Informations du ProgramConfig récupérées avec succès.",
+    "programConfig": {
+        "address": "HJcKZ1MLym1Du6NUd1LWh8EYNnaHv93tXtrvyAM4yCb3",
+        "adminAuthority": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM",
+        "programId": "3HBzNutk8DrRfffCS74S55adJAjgY8NHrWXgRtABaSbF",
+        "exists": true
+    },
+    "timestamp": "2025-05-19T07:02:14.899Z",
+    "environment": "development",
+    "requestId": "9249f906-329f-4e67-b6e7-1ebf9aca3d4e"
 }
 ```
 
@@ -353,14 +352,33 @@ curl -X GET "http://localhost:3000/api/programconfig/keyinfo" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "info": {
-    "adminPublicKey": "HXtBm8XZbxaTt41uqaKhwUAa6Z1aPyvJdsZVENiWsetg",
-    "balance": 1.5,
-    "isAuthority": true
-  },
-  "timestamp": "2024-03-21T12:00:45.000Z",
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "message": "Informations des clés pour ProgramConfig",
+    "programConfig": {
+        "exists": true,
+        "address": "HJcKZ1MLym1Du6NUd1LWh8EYNnaHv93tXtrvyAM4yCb3",
+        "currentAdmin": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM"
+    },
+    "keypairs": {
+        "adminKeypair": {
+            "publicKey": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM",
+            "isCurrentAdmin": true,
+            "source": "getAdminKeypair()",
+            "variableEnv": "ADMIN_SEED_BASE64"
+        },
+        "programConfigKeypair": {
+            "publicKey": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM",
+            "isCurrentAdmin": true,
+            "source": "getAdminKeypairProgramConfig()",
+            "variableEnv": "ADMIN_PROGRAMCONFIG_SEED_BASE64"
+        }
+    },
+    "instructions": {
+        "message": "Pour mettre à jour le ProgramConfig, vous devez utiliser la clé qui est actuellement définie comme admin.",
+        "action": "Utilisez la clé correspondant à l'admin actuel indiqué ci-dessus."
+    },
+    "timestamp": "2025-05-19T07:03:35.399Z",
+    "environment": "development",
+    "requestId": "9fd5f3f8-e635-423f-b4ee-67e06ce4c3e2"
 }
 ```
 
@@ -389,15 +407,15 @@ curl -X POST "http://localhost:3000/api/programconfig/initialize" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "message": "Configuration initialisée avec succès",
-  "config": {
-    "publicKey": "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
-    "authority": "HXtBm8XZbxaTt41uqaKhwUAa6Z1aPyvJdsZVENiWsetg",
-    "treasury": "BQduNyehDSyAYcxsWgHLGfgLK4RM9qaWCXmZCG2NYM48",
-    "signature": "5KMN2r1rLFvUH7JrQqWZv8TdorS9X2PQ6JYJjG8HnYHZ6Z2fGnjbF3DvhMQd1kthj9mFY6xYLbsh6VJpuFmHQmZZ"
-  },
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "message": "Le ProgramConfig est déjà initialisé.",
+    "programConfig": {
+        "address": "HJcKZ1MLym1Du6NUd1LWh8EYNnaHv93tXtrvyAM4yCb3",
+        "adminAuthority": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM",
+        "programId": "3HBzNutk8DrRfffCS74S55adJAjgY8NHrWXgRtABaSbF"
+    },
+    "timestamp": "2025-05-19T07:04:00.878Z",
+    "environment": "development",
+    "requestId": "18c14c5a-36dc-48a9-bae5-db3f551e6750"
 }
 ```
 
@@ -430,13 +448,24 @@ curl -X GET "http://localhost:3000/api/treasury/balance" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "treasury": {
-    "address": "BQduNyehDSyAYcxsWgHLK4RM9qaWCXmZCG2NYM48",
-    "balance": 10.5,
-    "lastUpdated": "2024-03-21T12:00:45.000Z"
-  },
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "balance": {
+        "message": "Treasury existante et accessible",
+        "treasuryPdaBalance": 0.02773108,
+        "subAccounts": {
+            "marketing": 0.0001005,
+            "team": 0.000402,
+            "operations": 0.02505025,
+            "investments": 0.0004422,
+            "crank": 0.00001005,
+            "total": 0.026005
+        },
+        "address": "3hegzJY679vDK3ssU4kUeC8FXLdgsJnwsma2UapEMhcW",
+        "authority": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+        "RPC_ENDPOINT": "http://localhost:8899"
+    },
+    "timestamp": "2025-05-19T06:46:16.855Z",
+    "environment": "development",
+    "requestId": "b888ee73-e438-4105-9bc9-b8cfeb064202"
 }
 ```
 
@@ -465,13 +494,22 @@ curl -X POST "http://localhost:3000/api/treasury/initialize" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "message": "Trésor initialisé avec succès",
-  "treasury": {
-    "address": "BQduNyehDSyAYcxsWgHLK4RM9qaWCXmZCG2NYM48",
-    "signature": "5KMN2r1rLFvUH7JrQqWZv8TdorS9X2PQ6JYJjG8HnYHZ6Z2fGnjbF3DvhMQd1kthj9mFY6xYLbsh6VJpuFmHQmZZ"
-  },
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "message": "La treasury est déjà initialisée.",
+    "treasuryPdaBalance": 0.02773108,
+    "subAccounts": {
+        "marketing": 0.0001005,
+        "team": 0.000402,
+        "operations": 0.02505025,
+        "investments": 0.0004422,
+        "crank": 0.00001005,
+        "total": 0.026005
+    },
+    "address": "3hegzJY679vDK3ssU4kUeC8FXLdgsJnwsma2UapEMhcW",
+    "authority": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+    "RPC_ENDPOINT": "http://localhost:8899",
+    "timestamp": "2025-05-19T07:04:49.168Z",
+    "environment": "development",
+    "requestId": "81eee659-0b90-4751-86ea-a69535623663"
 }
 ```
 
@@ -513,17 +551,26 @@ curl -X POST "http://localhost:3000/api/proposal/create" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "message": "Proposition créée avec succès",
-  "proposal": {
-    "id": "prop_1711031245",
-    "title": "Augmenter le budget marketing",
-    "description": "Cette proposition vise à augmenter le budget marketing de 10%",
-    "options": ["Pour", "Contre", "Abstention"],
-    "createdAt": "2024-03-21T12:00:45.000Z",
-    "signature": "5KMN2r1rLFvUH7JrQqWZv8TdorS9X2PQ6JYJjG8HnYHZ6Z2fGnjbF3DvhMQd1kthj9mFY6xYLbsh6VJpuFmHQmZZ"
-  },
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "success": true,
+    "proposal": {
+        "transactionId": "sfLSVf8Bc7tvXWK2F82eVqmEtsq6p9h6SpfnHG9oqWhDsUfnyT5m3XWX5hovwzVpK5U6m3nMnGK6QsZaQ7usJRi",
+        "proposalAddress": "3AFzh9ugGVeAm4YTyh9FXqgHK4YdiMYdE66fQQ4pdfP3",
+        "proposalDetails": {
+            "tokenName": "Unique Coin 9cd5c980",
+            "tokenSymbol": "NORUG",
+            "creator": "5pbFspKtmXkDWdoyJrPgqfVmphcVDtkrTN7GV4TTB6tM",
+            "epochId": "1747636120",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "supporterAllocation": 48,
+            "status": "active",
+            "creationTimestamp": "1747638338",
+            "lockupPeriod": "86400"
+        }
+    },
+    "timestamp": "2025-05-19T07:05:53.397Z",
+    "environment": "development",
+    "requestId": "e528dd15-4e21-4d7f-916a-593b160f34bb"
 }
 ```
 
@@ -564,38 +611,66 @@ curl -X GET "http://localhost:3000/api/proposal/list" \
 **Exemple de réponse réussie** :
 ```json
 {
-  "success": true,
-  "proposals": [
-    {
-      "id": "prop_1711031245",
-      "title": "Augmenter le budget marketing",
-      "description": "Cette proposition vise à augmenter le budget marketing de 10%",
-      "status": "active",
-      "options": ["Pour", "Contre", "Abstention"],
-      "votes": {
-        "Pour": 5,
-        "Contre": 2,
-        "Abstention": 1
-      },
-      "createdAt": "2024-03-21T12:00:45.000Z"
-    },
-    {
-      "id": "prop_1711027645",
-      "title": "Changement de logo",
-      "description": "Proposition pour changer le logo de l'entreprise",
-      "status": "closed",
-      "options": ["Approuver", "Rejeter"],
-      "votes": {
-        "Approuver": 7,
-        "Rejeter": 3
-      },
-      "createdAt": "2024-03-21T11:00:45.000Z",
-      "closedAt": "2024-03-22T11:00:45.000Z",
-      "result": "Approuver"
-    }
-  ],
-  "timestamp": "2024-03-21T12:00:45.000Z",
-  "requestId": "a1b2c3d4-e5f6-g7h8-i9j0"
+    "proposals": [
+        {
+            "publicKey": "7w28btAySRHpnRpoYgKqNGzPuHwqLZbRck3zm2YzECK1",
+            "tokenName": "Unique Fund 5f3c104c",
+            "tokenSymbol": "NORUG",
+            "creator": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+            "epochId": "1747627150",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "status": "validated",
+            "creationTimestamp": "1747629451"
+        },
+        {
+            "publicKey": "8737CkcZQJje7TQbStjTA2xN317K4vnTyVBSozPCWTBQ",
+            "tokenName": "Visionary Asset 4c330eef",
+            "tokenSymbol": "NORUG",
+            "creator": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+            "epochId": "1747627150",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "status": "validated",
+            "creationTimestamp": "1747633692"
+        },
+        {
+            "publicKey": "8XLcudZJhSeMzkfULmhpwLVDjNvDGa7xY6MwDWhjnkZc",
+            "tokenName": "Visionary Coin ed9ca19a",
+            "tokenSymbol": "NORUG",
+            "creator": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+            "epochId": "1747627150",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "status": "validated",
+            "creationTimestamp": "1747630162"
+        },
+        {
+            "publicKey": "J3sNP4MRSW8e2MNjysxaFFRZMiKXj1oL2Y9JKC7q6Gt5",
+            "tokenName": "Innovative Coin 51b6cd42",
+            "tokenSymbol": "NORUG",
+            "creator": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+            "epochId": "1747635131",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "status": "active",
+            "creationTimestamp": "1747635158"
+        },
+        {
+            "publicKey": "JCxKJJ349Ws3HhuLjfkp3Bc11Eitd2Cs3juzgZQQZ6Ag",
+            "tokenName": "Unique Project 9c98cfcd",
+            "tokenSymbol": "NORUG",
+            "creator": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+            "epochId": "1747635131",
+            "totalSupply": "1000000",
+            "creatorAllocation": 5,
+            "status": "active",
+            "creationTimestamp": "1747635181"
+        }
+    ],
+    "timestamp": "2025-05-19T06:26:43.177Z",
+    "environment": "development",
+    "requestId": "53963b5b-e415-457a-bd3c-0c10c1195761"
 }
 ```
 
