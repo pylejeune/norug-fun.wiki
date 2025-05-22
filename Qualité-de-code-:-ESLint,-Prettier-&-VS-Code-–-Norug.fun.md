@@ -1,12 +1,13 @@
 ## Table des matières
 
-1. [[Introduction](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#introduction)](#introduction)
-2. [[Installation des dépendances](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#installation-des-d%C3%A9pendances)](#installation-des-dépendances)
-3. [[Scripts disponibles](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#scripts-disponibles)](#scripts-disponibles)
-4. [[Configuration ESLint](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-eslint)](#configuration-eslint)
-5. [[Configuration Prettier](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-prettier)](#configuration-prettier)
+1. [Introduction](#introduction)
+2. [Installation des dépendances](#installation-des-dépendances)
+3. [Scripts disponibles](#scripts-disponibles)
+4. [Configuration ESLint](#configuration-eslint)
+5. [Configuration Prettier](#configuration-prettier)
 6. [Configuration VSCode (`settings.json`)](#configuration-vscode-settingsjson)
-7. [[Bonnes pratiques](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#bonnes-pratiques)](#bonnes-pratiques)
+   - [Comment appliquer le settings.json](#comment-appliquer-le-fichier-settingsjson-dans-vscode)
+7. [Bonnes pratiques](#bonnes-pratiques)
 
 ---
 
@@ -160,6 +161,32 @@ Fichier `.prettierrc.json` :
 * Correction ESLint automatique à l'enregistrement
 * Organisation des imports TypeScript/Javascript
 * Exceptions configurables (comme pour shadcn ou certains composants UI)
+
+## Comment utiliser le fichier `settings.json` dans VSCode
+
+#### ✅ Option 1 – Automatique via le projet (recommandée)
+
+> Le fichier est déjà présent dans le dossier `.vscode/settings.json`
+
+- Aucun réglage manuel n’est nécessaire.
+- VSCode détecte automatiquement la configuration à l’ouverture du projet.
+- Tous les membres de l’équipe bénéficient de la même configuration.
+
+#### 🛠️ Option 2 – Manuelle (si besoin de l’ajouter ou personnaliser)
+
+1. Ouvre VSCode
+2. Lance la palette de commande avec `Ctrl` / `Cmd` + `Shift` + `P`
+3. Tape `Preferences: Open Settings (JSON)`
+4. Copie-colle le contenu du fichier `.vscode/settings.json` dans cette fenêtre
+5. Sauvegarde
+
+### Points clés
+
+- ⚙️ Formatage automatique à la sauvegarde
+- 🧹 ESLint corrige automatiquement les erreurs
+- 📦 Imports organisés automatiquement
+- 👀 Inlay hints activés pour mieux comprendre les types TypeScript
+
 
 ---
 
