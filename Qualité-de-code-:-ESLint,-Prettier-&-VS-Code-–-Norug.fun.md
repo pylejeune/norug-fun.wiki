@@ -1,131 +1,171 @@
-## ✨ Configuration ESLint, Prettier & VSCode (Norug.fun)
-
-Ce guide explique comment configurer et utiliser **ESLint**, **Prettier** et les extensions **VSCode** dans le projet `norug.fun` pour assurer une base de code propre et uniforme.
-
----
-
-## 📅 Table des matières
+## Table des matières
 
 1. [[Introduction](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#introduction)](#introduction)
-2. [[Prérequis](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#pr%C3%A9requis)](#prérequis)
+2. [[Installation des dépendances](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#installation-des-d%C3%A9pendances)](#installation-des-dépendances)
 3. [[Scripts disponibles](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#scripts-disponibles)](#scripts-disponibles)
-4. [[Utilisation de ESLint](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#utilisation-de-eslint)](#utilisation-de-eslint)
-5. [[Utilisation de Prettier](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#utilisation-de-prettier)](#utilisation-de-prettier)
-6. [[Configuration VSCode recommandée](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-vscode-recommand%C3%A9e)](#configuration-vscode-recommandée)
-7. [[Notes importantes](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#notes-importantes)](#notes-importantes)
+4. [[Configuration ESLint](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-eslint)](#configuration-eslint)
+5. [[Configuration Prettier](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-prettier)](#configuration-prettier)
+6. [Configuration VSCode (`settings.json`)](#configuration-vscode-settingsjson)
+7. [[Bonnes pratiques](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#bonnes-pratiques)](#bonnes-pratiques)
 
 ---
 
-## ✨ Introduction
+## Introduction
 
-Nous utilisons ESLint et Prettier pour garantir la qualité du code et maintenir une cohérence stylistique sur tout le projet frontend. Les configurations personnalisées sont définies dans les fichiers de config `eslint` et `prettier` du projet.
-
----
-
-## ⚖️ Prérequis
-
-* Node.js 18+
-* VSCode (fortement recommandé)
-* Extensions recommandées (voir [[Configuration VSCode recommandée](https://chatgpt.com/c/682f0424-2004-8001-9283-256454cebb96#configuration-vscode-recommand%C3%A9e)](#configuration-vscode-recommandée))
+Ce document explique comment configurer et utiliser ESLint, Prettier et VSCode dans un projet Next.js afin d'assurer une qualité de code homogène et automatique.
 
 ---
 
-## 📄 Scripts disponibles
+## Installation des dépendances
 
-Dans le fichier `package.json`, les scripts suivants sont disponibles :
+Les dépendances suivantes sont définies dans le `package.json` :
+
+### Dépendances de développement
+
+```json
+"eslint": "^8.56.0",
+"eslint-config-next": "^14.0.4",
+"eslint-config-prettier": "^9.1.0",
+"eslint-plugin-prettier": "^5.1.2",
+"prettier": "^3.1.1"
+```
+
+Installe-les avec :
+
+```bash
+npm install
+```
+
+---
+
+## Scripts disponibles
 
 ```json
 "scripts": {
   "lint": "next lint",
   "lint:fix": "next lint --fix",
-  "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
-  "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\""
+  "format": "npx prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\" --ignore-path .prettierignore",
+  "format:check": "npx prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\" --ignore-path .prettierignore"
 }
 ```
 
----
-
-## ⚡ Utilisation de ESLint
-
-### 1. Vérifier les erreurs et warnings
-
-```bash
-npm run lint
-```
-
-* Affiche toutes les **erreurs** et **avertissements** (warnings) dans le code.
-* Les erreurs doivent être corrigées avant de pousser une PR.
-* Les warnings de type `console.log` sont affichés mais **ne sont pas corrigés automatiquement**.
-
-### 2. Corriger automatiquement les erreurs simples
-
-```bash
-npm run lint:fix
-```
-
-* Tente de corriger les erreurs automatiquement.
-* Les `console.log` et autres patterns non autofixables doivent être modifiés manuellement.
+* `npm run lint` : Affiche les erreurs et avertissements ESLint
+* `npm run lint:fix` : Corrige automatiquement les erreurs (⚠️ certains avertissements comme `console.log` restent)
+* `npm run format` : Applique les règles Prettier sur tout le code
+* `npm run format:check` : Vérifie sans modifier
 
 ---
 
-## 📏 Utilisation de Prettier
+## Configuration ESLint
 
-### 1. Formater automatiquement le code
+ESLint vérifie la qualité et les erreurs potentielles du code. La configuration inclut :
 
-```bash
-npm run format
-```
+* Détection de code mort (imports non utilisés)
+* Vérification de la syntaxe TypeScript et JSX
+* Intégration avec Prettier pour éviter les conflits de formatage
 
-* Applique les règles Prettier à tous les fichiers `.ts`, `.tsx`, `.js`, `.jsx`, `.json`, `.md`.
-
-### 2. Vérifier si le code est bien formaté
-
-```bash
-npm run format:check
-```
-
-* Utilisé dans la CI pour bloquer les PRs avec du code mal formaté.
+⚠️ Les `console.log` sont marqués en avertissement mais ne sont **pas corrigés automatiquement**.
 
 ---
 
-## 🔧 Configuration VSCode recommandée
+## Configuration Prettier
 
-### 1. Extensions
+Fichier `.prettierrc.json` :
 
-* [[ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-* [[Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+```json
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": false,
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 80,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "auto",
+  "overrides": [
+    {
+      "files": ["**/components/ui/**/*"],
+      "options": {
+        "parser": "typescript",
+        "semi": false,
+        "singleQuote": true,
+        "printWidth": 120
+      }
+    }
+  ]
+}
+```
 
-### 2. Fichier `.vscode/settings.json`
+### Explications :
 
-Ajoutez ceci dans `.vscode/settings.json` :
+* `semi: true` : ajoute un `;` en fin de ligne
+* `singleQuote: false` : utilise des ""
+* `trailingComma: es5` : ajoute une virgule après le dernier élément d’un objet/tableau (si possible)
+* `printWidth: 80` : limite la largeur des lignes à 80 caractères (120 pour `/components/ui/`)
+
+---
+
+## Configuration VSCode (`settings.json`)
 
 ```json
 {
   "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "files.autoSave": "onFocusChange",
+  "editor.renderWhitespace": "all",
   "editor.codeActionsOnSave": {
-    "source.fixAll": true,
-    "source.fixAll.eslint": true
+    "source.fixAll.eslint": "always",
+    "source.addMissingImports.ts": "always",
+    "source.removeUnusedImports": "always",
+    "source.organizeImports": "always"
   },
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ],
-  "prettier.enable": true
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.inlayHints.variableTypes.enabled": true,
+  "typescript.inlayHints.parameterNames.enabled": "all",
+
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "files.associations": {
+    "**/components/ui/**/*.tsx": "typescriptreact",
+    "**/components/ui/**/*.ts": "typescript"
+  },
+
+  "[typescript][shadcn]": {
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "never",
+      "source.removeUnusedImports": "never",
+      "source.organizeImports": "never"
+    }
+  }
 }
 ```
 
+### Points clés :
+
+* Sauvegarde auto dès que le focus change
+* Formatage automatique avec Prettier
+* Correction ESLint automatique à l'enregistrement
+* Organisation des imports TypeScript/Javascript
+* Exceptions configurables (comme pour shadcn ou certains composants UI)
+
 ---
 
-## 📝 Notes importantes
+## Bonnes pratiques
 
-* Les erreurs ESLint doivent être corrigées avant chaque push.
-* Les `console.log` sont considérés comme des warnings : ils **n’empêchent pas** les builds mais seront signalés.
-* La CI vérifiera automatiquement le lint et le format dans les PRs (issue #198).
-
----
-
-> Pour toute question, consultez l'équipe de développement ou ouvrez une issue.
->
-> PR liée : #196 – Configuration ESLint & Prettier
+* Toujours exécuter `npm run lint` et `npm run format` avant de valider du code
+* Supprimer les `console.log` inutiles (non corrigés automatiquement)
+* Organiser et nettoyer les imports automatiquement grâce à la config VSCode
+* Garder des fichiers `.prettierignore` et `.eslintignore` à jour pour exclure les fichiers temporaires ou de build (ex: `.next/`, `node_modules/`, etc.)
