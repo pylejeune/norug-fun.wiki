@@ -162,19 +162,19 @@ Fichier `.prettierrc.json` :
 * Organisation des imports TypeScript/Javascript
 * Exceptions configurables (comme pour shadcn ou certains composants UI)
 
-## Comment utiliser le fichier `settings.json` dans VSCode
+## Comment utiliser le fichier `settings.json` dans VSCode/Cursor
 
 #### ✅ Option 1 – Automatique via le projet (recommandée)
 
 > Le fichier est déjà présent dans le dossier `.vscode/settings.json`
 
 - Aucun réglage manuel n’est nécessaire.
-- VSCode détecte automatiquement la configuration à l’ouverture du projet.
+- VSCode/Cursor détecte automatiquement la configuration à l’ouverture du projet.
 - Tous les membres de l’équipe bénéficient de la même configuration.
 
 #### 🛠️ Option 2 – Manuelle (si besoin de l’ajouter ou personnaliser)
 
-1. Ouvre VSCode
+1. Ouvre VSCode/Cursor
 2. Lance la palette de commande avec `Ctrl` / `Cmd` + `Shift` + `P`
 3. Tape `Preferences: Open Settings (JSON)`
 4. Copie-colle le contenu du fichier `.vscode/settings.json` dans cette fenêtre
@@ -194,5 +194,5 @@ Fichier `.prettierrc.json` :
 
 * Toujours exécuter `npm run lint` et `npm run format` avant de valider du code
 * Supprimer les `console.log` inutiles (non corrigés automatiquement)
-* Organiser et nettoyer les imports automatiquement grâce à la config VSCode
+* Organiser et nettoyer les imports automatiquement grâce à la config VSCode/Cursor
 * Garder des fichiers `.prettierignore` et `.eslintignore` à jour pour exclure les fichiers temporaires ou de build (ex: `.next/`, `node_modules/`, etc.)
